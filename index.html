@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Segunda Guerra Mundial</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#000;color:#fff;overflow:hidden;}
+
+/* SLIDER */
+.slider{
+  display:flex;
+  width:100vw;
+  height:100vh;
+  transition:transform 1s cubic-bezier(.77,0,.18,1);
+}
+
+/* SLIDE */
+.slide{
+  min-width:100vw;
+  height:100vh;
+  padding:40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* FUNDO PARALLAX */
+.bg{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  z-index:-2;
+  transform:scale(1.1);
+  animation:kenburns 20s infinite alternate;
+}
+
+@keyframes kenburns{
+  from{transform:scale(1);}
+  to{transform:scale(1.2);}
+}
+
+/* OVERLAY */
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  z-index:-1;
+}
+
+/* TEXTO */
+h1{font-size:3rem;}
+h2{color:#ccc;}
+
+/* LETRAS CAINDO */
+.letter{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(-200px);
+  animation:drop 0.6s forwards;
+}
+
+@keyframes drop{
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* LAYOUT */
+.row{display:flex;gap:30px;}
+.col{flex:1;}
+
+/* IMAGEM */
+.img{
+  height:250px;
+  border-radius:10px;
+  background:#111;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#777;
+  overflow:hidden;
+}
+
+.img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  animation:kenburns 20s infinite alternate;
+}
+
+/* CARDS */
+.cards{display:flex;gap:20px;}
+.card{
+  flex:1;
+  background:#111;
+  padding:20px;
+  border-radius:12px;
+  transform:scale(0.8);
+  opacity:0;
+  animation:show 0.8s forwards;
+}
+
+@keyframes show{
+  to{opacity:1;transform:scale(1);}
+}
+
+/* TIMELINE */
+.timeline{display:flex;gap:20px;}
+.event{
+  background:#111;
+  padding:15px;
+  border-radius:10px;
+  opacity:0;
+  animation:fade 1s forwards;
+}
+
+/* FADE */
+.fade{
+  opacity:0;
+  transform:translateY(20px);
+  animation:fade 1s forwards;
+}
+
+@keyframes fade{
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* PARTICULAS */
+canvas{
+  position:absolute;
+  inset:0;
+  z-index:-3;
+}
+
+/* PROGRESSO */
+.progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  background:red;
+  width:0%;
+}
+
+/* INDICADOR */
+.indicator{
+  position:fixed;
+  bottom:10px;
+  right:20px;
+}
+
+/* BOTÃO FULL */
+.full{
+  position:fixed;
+  bottom:10px;
+  left:20px;
+  background:#111;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* RESPONSIVO */
+@media(max-width:768px){
+  .row,.cards{flex-direction:column;}
+
+}
+
+#bg-video{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  object-fit:cover;
+  z-index:-2;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  z-index:-1;
+}
+
+</style>
+</head>
+
+<body>
+  
+<video autoplay muted loop id="bg-video">
+  <source src="fundo-guerra.mp4" type="video/mp4">
+</video>
+
+<canvas id="particles"></canvas>
+<div class="progress" id="progress"></div>
+
+<div class="slider" id="slider">
+
+<!-- SLIDE 1 -->
+<section class="slide">
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <h1 id="title"></h1>
+  <h2 class="fade">(1939–1945)</h2>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+<h1>Contexto Histórico</h1>
+<p class="line">Após a Primeira Guerra Mundial, a Alemanha foi obrigada a assinar o Tratado de Versalhes.</p>
+<p class="line" style="animation-delay:.5s;">Esse tratado impôs punições severas, como perda de territórios e pagamento de indenizações.</p>
+<p class="line" style="animation-delay:1s;">A economia alemã entrou em crise, aumentando o desemprego e a insatisfação.</p>
+<p class="line" style="animation-delay:1.5s;">A Crise de 1929 piorou ainda mais a situação econômica em vários países.</p>
+<p class="line" style="animation-delay:2s;">Esse cenário favoreceu o surgimento de governos autoritários na Europa.</p>
+
+<div class="row">
+  <div class="col"><img src="tratado-versalhes.jpg" class="img"></div>
+  <div class="col"><img src="crise-1929.jpg" class="img"></div>
+</div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+<h1>Causas da Guerra</h1>
+<div class="cards">
+<div class="card"><b>Tratado de Versalhes</b><br><br>Punições severas que enfraqueceram a Alemanha e geraram desejo de revanche.</div>
+<div class="card"><b>Crise de 1929</b><br><br>Provocou desemprego, pobreza e instabilidade social em vários países.</div>
+<div class="card"><b>Nazismo</b><br><br>Ideologia baseada no nacionalismo extremo, racismo e expansão territorial.</div>
+</div>
+
+<div class="row">
+  <div class="col"><img src="hitler-discurso.jpg" class="img"></div>
+  <div class="col"><img src="nazismo-multidao.jpg" class="img"></div>
+</div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+<h1>Ascensão do Nazismo</h1>
+<p class="line">Adolf Hitler chegou ao poder em 1933, aproveitando a crise econômica da Alemanha.</p>
+<p class="line" style="animation-delay:.5s;">Ele prometia recuperar a economia e devolver o orgulho nacional ao povo alemão.</p>
+<p class="line" style="animation-delay:1s;">O nazismo defendia ideias de superioridade racial e perseguição a minorias.</p>
+<p class="line" style="animation-delay:1.5s;">O governo utilizava propaganda para influenciar e controlar a população.</p>
+<p class="line" style="animation-delay:2s;">A Alemanha começou a se rearmar e expandir seus territórios na Europa.</p>
+
+<div class="row">
+  <div class="col"><img src="hitler-retrato.jpg" class="img"></div>
+</div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide">
+<h1>Blocos em Conflito</h1>
+<p class="line"><b>Eixo:</b> Alemanha, Itália e Japão buscavam expandir seus territórios e aumentar seu poder.</p>
+<p class="line" style="animation-delay:.5s;"><b>Aliados:</b> Estados Unidos, União Soviética e Reino Unido.</p>
+<p class="line" style="animation-delay:1s;">Os Aliados se uniram para combater a expansão dos países do Eixo.</p>
+<p class="line" style="animation-delay:1.5s;">Essa divisão transformou o conflito em uma guerra mundial.</p>
+
+<div class="row">
+  <div class="col"><img src="mapa-aliados.jpg" class="img"></div>
+  <div class="col"><img src="mapa-eixo.jpg" class="img"></div>
+</div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide">
+<h1>Fases da Guerra</h1>
+<div class="timeline">
+<div class="event">1939<br>Invasão da Polônia</div>
+<div class="event">Avanço alemão<br>Blitzkrieg</div>
+<div class="event">1941<br>EUA entram</div>
+<div class="event">1945<br>Vitória Aliada</div>
+</div>
+
+<p class="line" style="animation-delay:1s;">No início, a Alemanha conquistou vários territórios rapidamente.</p>
+<p class="line" style="animation-delay:1.5s;">Com a entrada dos Estados Unidos, os Aliados ganharam força.</p>
+<p class="line" style="animation-delay:2s;">A guerra terminou com a derrota dos países do Eixo.</p>
+
+<div class="row">
+  <div class="col"><img src="blitzkrieg.jpg" class="img"></div>
+  <div class="col"><img src="dia-d.jpg" class="img"></div>
+</div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide">
+<h1>Holocausto</h1>
+<p class="line">Foi o genocídio promovido pelo regime nazista durante a guerra.</p>
+<p class="line" style="animation-delay:.5s;">Cerca de 6 milhões de judeus foram mortos.</p>
+<p class="line" style="animation-delay:1s;">Outros grupos também foram perseguidos, como ciganos e deficientes.</p>
+<p class="line" style="animation-delay:1.5s;">Milhões foram enviados para campos de concentração.</p>
+<p class="line" style="animation-delay:2s;">Esse evento é considerado um dos maiores crimes da história.</p>
+
+<div class="row">
+  <div class="col"><img src="campo-concentracao.jpg" class="img"></div>
+</div>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="slide">
+<h1>Participação do Brasil</h1>
+<p class="line">O Brasil entrou na guerra em 1942 após ataques a navios brasileiros.</p>
+<p class="line" style="animation-delay:.5s;">Esses ataques foram feitos por submarinos alemães.</p>
+<p class="line" style="animation-delay:1s;">O país enviou tropas para a Europa através da FEB.</p>
+<p class="line" style="animation-delay:1.5s;">Os soldados brasileiros lutaram na Itália ao lado dos Aliados.</p>
+<p class="line" style="animation-delay:2s;">Eles participaram de batalhas importantes durante o conflito.</p>
+
+<div class="row">
+  <div class="col"><img src="feb-soldados.jpg" class="img"></div>
+</div>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="slide">
+<h1>Fim da Guerra</h1>
+<p class="line">A guerra terminou em 1945 com a derrota da Alemanha na Europa.</p>
+<p class="line" style="animation-delay:.5s;">O regime nazista chegou ao fim com a queda de Hitler.</p>
+<p class="line" style="animation-delay:1s;">No Japão, o conflito terminou após bombas atômicas.</p>
+<p class="line" style="animation-delay:1.5s;">As cidades de Hiroshima e Nagasaki foram destruídas.</p>
+<p class="line" style="animation-delay:2s;">Após isso, o Japão se rendeu e a guerra acabou.</p>
+
+<div class="row">
+  <div class="col"><img src="bomba-atomica.jpg" class="img"></div>
+  <div class="col"><img src="hiroshima.jpg" class="img"></div>
+</div>
+</section>
+
+<!-- SLIDE 10 -->
+<section class="slide">
+<h1>Consequências</h1>
+<div class="cards">
+<div class="card"><b>Destruição</b><br><br>Milhões de mortos e cidades destruídas em vários países.</div>
+<div class="card"><b>ONU</b><br><br>Criada para promover a paz e evitar novas guerras mundiais.</div>
+<div class="card"><b>Guerra Fria</b><br><br>Divisão do mundo entre Estados Unidos e União Soviética.</div>
+</div>
+
+<div class="row">
+  <div class="col"><img src="destruicao-guerra.jpg" class="img"></div>
+  <div class="col"><img src="onu.jpg" class="img"></div>
+</div>
+</section>
+
+</div>
+
+<div class="indicator" id="indicator">1/10</div>
+<div class="full" onclick="toggleFull()">⛶</div>
+
+<script>
+/* SLIDER */
+let i=0;
+const slider=document.getElementById("slider");
+const indicator=document.getElementById("indicator");
+const progress=document.getElementById("progress");
+
+function update(){
+  slider.style.transform=`translateX(-${i*100}vw)`;
+  indicator.innerText=`${i+1}/10`;
+  progress.style.width=((i+1)/10)*100+"%";
+}
+
+function next(){if(i<9){i++;update();}}
+function prev(){if(i>0){i--;update();}}
+
+document.addEventListener("click",next);
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")next();
+  if(e.key==="ArrowLeft")prev();
+});
+
+/* SWIPE */
+let start=0;
+document.addEventListener("touchstart",e=>start=e.touches[0].clientX);
+document.addEventListener("touchend",e=>{
+  let end=e.changedTouches[0].clientX;
+  if(start-end>50)next();
+  if(end-start>50)prev();
+});
+
+/* FULLSCREEN */
+function toggleFull(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen();
+  }else document.exitFullscreen();
+}
+
+/* LETRAS CAINDO */
+const text="SEGUNDA GUERRA MUNDIAL";
+const title=document.getElementById("title");
+text.split("").forEach((l,i)=>{
+  const span=document.createElement("span");
+  span.textContent=l;
+  span.className="letter";
+  span.style.animationDelay=i*0.05+"s";
+  title.appendChild(span);
+});
+
+/* PARTICULAS */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+for(let i=0;i<100;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2,
+    d:Math.random()*1
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+}
+
+function updateParticles(){
+  particles.forEach(p=>{
+    p.y+=p.d;
+    if(p.y>canvas.height)p.y=0;
+  });
+}
+
+function loop(){
+  draw();
+  updateParticles();
+  requestAnimationFrame(loop);
+}
+
+loop();
+update();
+</script>
+
+</body>
+</html>
